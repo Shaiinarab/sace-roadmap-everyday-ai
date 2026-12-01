@@ -70,7 +70,7 @@
    event.preventDefault();
    const ids=Array.from(form.querySelectorAll('input[name="module"]:checked')).map(x=>x.value);
    if(ids.length===0){alert('حداقل یک ماژول انتخاب کن.');return;}
-   const base=form.dataset.roadmapBase.replace(/\\/$/,'');
+   const base=form.dataset.roadmapBase;
    const suffix=form.dataset.static==='true'?'/index.html':'';
    window.location.href=base+'/'+ids.join(',')+suffix;
  });
