@@ -55,14 +55,14 @@ func TestComposeShape(t *testing.T) {
 	}
 }
 
-func TestParseSelectionPadsAndDrops(t *testing.T) {
+func TestParseSelectionPreservesSelectionAndDropsUnknown(t *testing.T) {
 	lib, err := LoadLibrary()
 	if err != nil {
 		t.Fatal(err)
 	}
 	got := lib.ParseSelection("m2,bogus,m9")
-	if len(got) != 4 {
-		t.Fatalf("selection = %v (len %d), want 4", got, len(got))
+	if len(got) != 1 {
+		t.Fatalf("selection = %v (len %d), want 1 valid selected module", got, len(got))
 	}
 	if got[0] != "m2" {
 		t.Fatalf("selection[0] = %s, want m2", got[0])
@@ -72,4 +72,23 @@ func TestParseSelectionPadsAndDrops(t *testing.T) {
 			t.Fatalf("selection contains unknown id %q", id)
 		}
 	}
+}
+
+func TestParseSelectionDefaultsWhenEmpty(t *testing.T) {
+	lib, err := LoadLibrary()
+	if err != nil { t.Fatal(err) }
+	got := lib.ParseSelection("")
+	if len(got) != defaultSelectionSize {
+		t.Fatalf("default selection = %v (len %d), want %d", got, len(got), defaultSelectionSize)
+	}
+}
+
+func TestComposeSingleModule(t *testing.T) {
+	lib, err := LoadLibrary()
+	if err != nil { t.Fatal(err) }
+	p := lib.Compose(lib.ParseSelection("m6"))
+	if len(p.Modules) != 1 { t.Fatalf("modules = %d, want 1", len(p.Modules)) }
+	blocks := 0
+	for _, item := range p.Items { if item.Kind == "module" { blocks++ } }
+	if blocks != 2 { t.Fatalf("module blocks = %d, want 2", blocks) }
 }
