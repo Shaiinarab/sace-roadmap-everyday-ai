@@ -47,7 +47,7 @@ jobs:
         run: |
           test -s dist/index.html
           test -f dist/.nojekyll
-          if grep -RniE '(<script|<link)[^>]+https?://' dist --include='*.html'; then
+          if grep -RniE '<(script|link)[^>]+(src|href)="https?://' dist --include='*.html'; then
             echo "External runtime dependency found"; exit 1
           fi
       - name: Upload Pages artifact
