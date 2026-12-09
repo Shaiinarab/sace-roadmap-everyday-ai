@@ -5,8 +5,8 @@
   <div style="max-width:60ch">
     <h1>نقشه راه شخصی</h1>
     <p class="muted">
-      یک ساختار واحد برای همه: کارگاه صفر، هسته مشترک، چهار ماژول انتخابی تو،
-      استودیوی پروژه و Demo Day. ترکیب زیر بر اساس انتخاب تو ساخته شده است.
+      یک مسیر دانشجومحور: محتوای کوتاه، تمرین تیمی و خروجی قابل نمایش.
+      هر گروه ۱ تا ۳ نشست ۶۰ تا ۹۰ دقیقه‌ای در هفته دارد و هفته‌ای یک جلسه گروهی ۴۵ تا ۶۰ دقیقه‌ای با استاد مشاور برگزار می‌شود.
     </p>
     <div class="row wrap" style="margin-top:.8rem">
       {{range .Plan.Modules}}<a class="tag teal" href="{{page $ "modules"}}#{{.ID}}">{{.Title}}</a>{{end}}
@@ -18,6 +18,48 @@
     <a class="btn ghost small" href="{{raw . (print "roadmap/" .Sel "/export.marp.md")}}">اسلاید</a>
   </div>
 </header>
+
+
+<section class="block tight">
+  <div class="container card" id="adaptive-schedule">
+    <div class="row between wrap"><div><span class="tag teal">برنامه‌ریز منعطف</span><h2 style="margin:.5rem 0">سرعت مسیر را با زمانت تنظیم کن</h2><p class="muted small">تعداد نشست‌های این نقشه راه: {{len .Plan.Items}}. این ابزار فقط زمان‌بندی را محاسبه می‌کند و اطلاعاتی ارسال نمی‌کند.</p></div></div>
+    <div class="grid two" style="margin-top:1rem">
+      <div><label for="wz-hours">کل زمان قابل‌تعهد در هفته</label><select id="wz-hours"><option value="2">۲ ساعت</option><option value="3">۳ ساعت</option><option value="4" selected>۴ ساعت</option><option value="6">۶ ساعت</option><option value="8">۸ ساعت</option></select></div>
+      <div><label for="wz-session">زمان هر نشست دانشجویی</label><select id="wz-session"><option value="1">۱ ساعت</option><option value="1.5" selected>۱٫۵ ساعت</option><option value="2">۲ ساعت</option></select></div>
+      <div><label for="wz-sessions">تعداد نشست دانشجویی در هفته</label><select id="wz-sessions"><option value="1">۱ نشست</option><option value="2" selected>۲ نشست</option><option value="3">۳ نشست</option></select></div>
+      <div><label>جلسه استاد مشاور</label><div class="card flat small">هر هفته ۴۵ تا ۶۰ دقیقه، گروهی</div></div>
+    </div>
+    <div id="wz-schedule-result" class="card flat" style="margin-top:1rem" aria-live="polite"></div>
+    <p class="tiny muted">جلسه استاد مشاور به‌صورت گروهی و هفتگی است؛ این برآورد، تقویم قطعی نیست. دانشجوها برنامه را اداره می‌کنند و تعداد گروه‌ها/نوبت‌ها با محل و تجهیزات تأییدشده تنظیم می‌شود.</p>
+  </div>
+</section>
+<script>
+(function(){
+ const count={{len .Plan.Items}};
+ const hours=document.getElementById('wz-hours');
+ const duration=document.getElementById('wz-session');
+ const sessions=document.getElementById('wz-sessions');
+ const out=document.getElementById('wz-schedule-result');
+ const mentorHours=.75;
+ function update(){
+   const weekly=Number(hours.value), per=Number(duration.value), requested=Number(sessions.value);
+   const affordable=Math.max(0,Math.floor((weekly-mentorHours)/per+1e-9));
+   const active=Math.min(requested,affordable);
+   const total=count*per;
+   const weeklyWorkshop=active*per;
+   const weeks=weeklyWorkshop>0?Math.ceil(total/weeklyWorkshop):0;
+   const weeklyTotal=weeklyWorkshop+mentorHours;
+   let pace='یک نشست دانشجویی در هفته؛ ریتم کم‌فشار و قابل تداوم.';
+   if(active===2) pace='دو نشست دانشجویی در هفته؛ مناسب برای تمرین و بازبینی بین جلسه‌ها.';
+   if(active>=3) pace='سه نشست در هفته؛ فقط در صورت حضور پایدار و آمادگی تسهیل‌گرها.';
+   const warning=active===0
+     ? '<br><strong>زمان کافی نیست:</strong> برای یک نشست '+per.toLocaleString('fa-IR')+' ساعته به‌علاوه جلسه استاد، حداقل '+(per+mentorHours).toLocaleString('fa-IR')+' ساعت در هفته لازم است.'
+     : (active<requested?'<br><strong>تعدیل خودکار:</strong> با زمان انتخابی، '+active.toLocaleString('fa-IR')+' نشست در هفته قابل اجراست؛ نه '+requested.toLocaleString('fa-IR')+'.':'');
+   out.innerHTML='<strong>ماژول‌های انتخابی:</strong> '+count.toLocaleString('fa-IR')+' نشست در نقشه فعلی<br><strong>زمان آموزشی تقریبی:</strong> '+total.toLocaleString('fa-IR')+' ساعت<br><strong>نشست دانشجویی واقعی:</strong> '+active.toLocaleString('fa-IR')+' × '+per.toLocaleString('fa-IR')+' ساعت در هفته<br><strong>جلسه استاد مشاور:</strong> هر هفته ۴۵ تا ۶۰ دقیقه<br><strong>مدت تخمینی:</strong> '+(weeks?weeks.toLocaleString('fa-IR')+' هفته':'پس از افزایش زمان هفتگی قابل محاسبه')+'<br><strong>بار جلسه‌ای هفتگی:</strong> '+weeklyTotal.toLocaleString('fa-IR',{maximumFractionDigits:2})+' ساعت، جدا از تمرین مستقل<br><strong>ریتم:</strong> '+pace+warning;
+ }
+ [hours,duration,sessions].forEach(x=>x.addEventListener('change',update)); update();
+})();
+</script>
 
 <section class="block tight">
   <div class="container">

@@ -50,8 +50,8 @@ type Plan struct {
 	Track     string   `json:"track"`
 }
 
-// selectionSize is how many modules a roadmap is built from.
-const selectionSize = 4
+// defaultSelectionSize is used only when no valid module selection is supplied.
+const defaultSelectionSize = 4
 
 func LoadLibrary() (*Library, error) {
 	b, err := dataFS.ReadFile("modules.json")
@@ -94,8 +94,8 @@ func (l *Library) IDs() []string {
 }
 
 // ParseSelection turns "m1,m3,m5" into a validated, canonical-ordered selection.
-// Unknown ids are dropped; missing slots are padded from the canonical order, so
-// a short or dirty URL still yields a complete roadmap.
+// Any non-empty valid selection is preserved. An empty/invalid selection falls
+// back to the default four modules, keeping the home roadmap useful.
 func (l *Library) ParseSelection(raw string) []string {
 	seen := map[string]bool{}
 	for _, part := range strings.FieldsFunc(raw, func(r rune) bool { return r == ',' || r == '-' || r == ' ' }) {
@@ -107,30 +107,23 @@ func (l *Library) ParseSelection(raw string) []string {
 			seen[part] = true
 		}
 	}
-	// Canonical order always, so a selection has exactly one representation.
-	out := make([]string, 0, selectionSize)
+	out := make([]string, 0, len(seen))
 	for _, id := range l.IDs() {
 		if seen[id] {
 			out = append(out, id)
 		}
 	}
-	for _, id := range l.IDs() {
-		if len(out) >= selectionSize {
-			break
-		}
-		if !seen[id] {
+	if len(out) == 0 {
+		for i, id := range l.IDs() {
+			if i >= defaultSelectionSize { break }
 			out = append(out, id)
 		}
-	}
-	if len(out) > selectionSize {
-		out = out[:selectionSize]
 	}
 	return out
 }
 
-// Compose builds the single 15-block roadmap: one workshop, a shared core, the
-// chosen modules, a project studio, and Demo Day. Only the middle eight blocks
-// change with the selection — the shape is always the same.
+// Compose builds a roadmap from one to all selected modules. Shared orientation,
+// core and project-studio blocks remain stable; the learning scope is user-selected.
 func (l *Library) Compose(selection []string) Plan {
 	sel := l.canonical(selection)
 	mods := make([]Module, 0, len(sel))

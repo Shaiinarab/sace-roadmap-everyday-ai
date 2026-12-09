@@ -17,7 +17,12 @@
 
 <section class="block tight">
   <div class="container">
-    <div class="grid two">
+    <form id="module-picker" data-roadmap-base="{{raw . "roadmap/"}}" data-static="{{if .Static}}true{{else}}false{{end}}">
+      <div class="row between wrap" style="margin-bottom:1rem">
+        <p class="muted small">هر تعداد ماژول که واقعاً در برنامه‌ات جا می‌شود انتخاب کن؛ یک ماژول هم یک نقشه راه معتبر می‌سازد.</p>
+        <button class="btn accent" type="submit">ساخت نقشه راه انتخابی</button>
+      </div>
+      <div class="grid two">
       {{range $i, $m := .Modules}}
       <article class="card hover reveal" id="{{$m.ID}}">
         <div class="row between">
@@ -48,13 +53,28 @@
           {{end}}
         </ol>
 
-        <div class="row" style="margin-top:1rem">
-          <a class="btn ghost small" href="{{page $ (print "roadmap/" $m.ID)}}">افزودن به نقشه راه نمونه</a>
+        <div class="row between wrap" style="margin-top:1rem">
+          <label class="row" style="gap:.5rem;align-items:center"><input type="checkbox" name="module" value="{{$m.ID}}"> انتخاب این ماژول</label>
+          <a class="btn ghost small" href="{{page $ (print "roadmap/" $m.ID)}}">پیش‌نمایش تک‌ماژول</a>
         </div>
       </article>
       {{end}}
-    </div>
+      </div>
+    </form>
   </div>
 </section>
+<script>
+(function(){
+ const form=document.getElementById('module-picker');
+ form.addEventListener('submit',function(event){
+   event.preventDefault();
+   const ids=Array.from(form.querySelectorAll('input[name="module"]:checked')).map(x=>x.value);
+   if(ids.length===0){alert('حداقل یک ماژول انتخاب کن.');return;}
+   const base=form.dataset.roadmapBase;
+   const suffix=form.dataset.static==='true'?'/index.html':'';
+   window.location.href=base+'/'+ids.join(',')+suffix;
+ });
+})();
+</script>
 
 {{template "layouts/base_bottom" .}}

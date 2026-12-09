@@ -92,23 +92,25 @@ func Freeze(out string) error {
 		}
 	}
 
-	// Every possible four-module selection gets a page, so any result the
-	// browser-side scorer produces resolves to a real roadmap.
-	for _, combo := range lib.Combinations(selectionSize) {
-		p := "/" + quiz.JoinSelection(combo)
-		file := filepath.Join("roadmap", p, "index.html")
-		srv.siteRoot = rootFor(file)
-		rec := httptest.NewRecorder()
-		h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/roadmap"+p+"?static=1", nil))
-		if rec.Code >= 400 {
-			return fmt.Errorf("freeze: roadmap %s → HTTP %d", p, rec.Code)
-		}
-		dir := filepath.Join(out, "roadmap", p)
-		if err := os.MkdirAll(dir, 0o755); err != nil {
-			return err
-		}
-		if err := os.WriteFile(filepath.Join(dir, "index.html"), rec.Body.Bytes(), 0o644); err != nil {
-			return err
+	// Emit every non-empty module combination (1..N), so manual selections of
+	// any size resolve on GitHub Pages as well as the four-module quiz result.
+	for k := 1; k <= len(lib.All()); k++ {
+		for _, combo := range lib.Combinations(k) {
+			p := "/" + quiz.JoinSelection(combo)
+			file := filepath.Join("roadmap", p, "index.html")
+			srv.siteRoot = rootFor(file)
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/roadmap"+p+"?static=1", nil))
+			if rec.Code >= 400 {
+				return fmt.Errorf("freeze: roadmap %s → HTTP %d", p, rec.Code)
+			}
+			dir := filepath.Join(out, "roadmap", p)
+			if err := os.MkdirAll(dir, 0o755); err != nil {
+				return err
+			}
+			if err := os.WriteFile(filepath.Join(dir, "index.html"), rec.Body.Bytes(), 0o644); err != nil {
+				return err
+			}
 		}
 	}
 
@@ -175,8 +177,6 @@ func quizQuestionsJSON(qs []quiz.Question) string {
 	}
 	return string(b)
 }
-
-const selectionSize = 4
 
 // rootFor turns an output path into the relative prefix a page needs to reach
 // the site root ("index.html" -> "./", "roadmap/a,b/index.html" -> "../../").

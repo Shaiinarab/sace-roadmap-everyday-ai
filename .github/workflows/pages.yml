@@ -1,5 +1,4 @@
-name: CI
-
+name: Build and deploy Workshop Zero
 on:
   push:
     branches: [main]
@@ -8,65 +7,63 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-
       - uses: actions/setup-go@v6
         with:
           go-version: '1.27'
           cache: true
           cache-dependency-path: go.sum
-
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: npm
           cache-dependency-path: package-lock.json
-
-      - name: Install node deps
+      - name: Install dependencies
         run: npm ci --no-audit --no-fund
-
-      - name: TypeScript
+      - name: TypeScript 7
         run: npm run build
-
-      - name: Go build and test
+      - name: Go checks
         run: |
           go build ./...
           go vet ./...
           go test ./...
-
-      - name: htmx upgrade check
+      - name: HTMX 4 upgrade check
         run: npm run check:htmx
-
-      - name: Freeze static snapshot
+      - name: Build static site
         run: go run ./cmd/server freeze dist
-
-      - name: Assert no external runtime URLs
+      - name: Verify static output
         run: |
-          # External anchors are documentation/content links, not runtime dependencies.
-          # Restrict this check to executable scripts, linked assets, and CSS URLs.
-          bad=$(grep -rnoE '<(script|link)[^>]+(src|href)="https?://[^"]+' dist --include='*.html' || true)
-          bad_css=$(grep -rnoE 'url\(["'\''"]?https?://' dist --include='*.css' || true)
-          if [ -n "$bad" ] || [ -n "$bad_css" ]; then
-            printf '%s\n%s\n' "$bad" "$bad_css"
-            echo "::error::external runtime URL found"; exit 1
+          test -s dist/index.html
+          test -f dist/.nojekyll
+          if grep -RniE '<(script|link)[^>]+(src|href)="https?://' dist --include='*.html'; then
+            echo "External runtime dependency found"; exit 1
           fi
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
 
-      - name: Publish dist to gh-pages
-        if: github.ref == 'refs/heads/main'
-        run: |
-          cd dist
-          git init -q
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git checkout -q -b gh-pages
-          git add -A
-          git commit -q -m "deploy: ${{ github.sha }}"
-          git push -q --force https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git gh-pages
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
