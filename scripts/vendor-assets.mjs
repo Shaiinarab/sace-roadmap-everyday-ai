@@ -31,4 +31,17 @@ for (const u of fontCandidates) {
   } catch {}
 }
 if (!ok) throw new Error('could not download Vazirmatn font');
+
+// Display face. Estedad is OFL-1.1 and variable (wght 100-900), so one file per
+// Unicode subset covers every heading weight. Kept as separate subsets so a
+// browser fetching Persian glyphs never downloads the Latin range.
+const estedad = [
+  ['estedad-arabic-wght-normal.woff2', 'arabic'],
+  ['estedad-latin-wght-normal.woff2', 'latin'],
+];
+for (const [name, subset] of estedad) {
+  const u = `https://cdn.jsdelivr.net/npm/@fontsource-variable/estedad/files/estedad-${subset}-wght-normal.woff2`;
+  execSync(`curl -fsSL ${JSON.stringify(u)} -o ${JSON.stringify(path.join(fontDir, name))}`, {stdio: 'inherit'});
+}
+
 console.log('vendored assets');

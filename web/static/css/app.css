@@ -529,3 +529,249 @@ nav.top .theme-toggle { min-width: 38px; padding-inline: .55rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ==========================================================================
+   v2 — «نسخهٔ خطی در آزمایشگاه»  (paper & lab)
+   --------------------------------------------------------------------------
+   Why paper: the workshop hands out printed worksheets, and the room lighting
+   is bad. A warm paper base with real ink contrast reads better on a projector
+   than the previous near-black UI, and it photographs without glare.
+
+   Why Estedad for display only: it is a Persian-first variable face with tall
+   ascenders that survive projection. Body text stays Vazirmatn because
+   Estedad's tighter counters cost legibility at 15-16px.
+
+   This layer is appended last on purpose: it redefines the legacy tokens
+   (--accent / --teal) so every existing component adopts the new palette with
+   no template rewrites.
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Estedad';
+  src: url('../fonts/estedad-arabic-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Estedad';
+  src: url('../fonts/estedad-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+2122, U+2190-21BB;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f7f2e6;
+  --paper-2: #efe6d3;
+  --card: #fffdf7;
+  --ink: #191713;
+  --ink-2: #3b372f;
+  --muted: #6e6555;
+  --line: #ddd2ba;
+  --lab: #123a3f;
+  --lab-2: #0c2a2e;
+  --signal: #c1462a;
+  --measure: #2c6b60;
+  --saffron: #b8862b;
+
+  /* legacy aliases — every pre-existing component reads these */
+  --bg: var(--paper);
+  --surface: var(--card);
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --accent: var(--signal);
+  --teal: var(--measure);
+  --radius: 4px;
+  --font-display: 'Estedad', 'Vazirmatn', system-ui, sans-serif;
+  --font-body: 'Vazirmatn', system-ui, sans-serif;
+}
+
+/* A saved theme preference sets data-theme, and the attribute selector beats
+   :root — so the v2 paper tones have to be restated per theme, or anyone who
+   ever touched the toggle keeps seeing the old palette. */
+[data-theme='light'] {
+  color-scheme: light;
+  --paper: #f7f2e6;
+  --paper-2: #efe6d3;
+  --card: #fffdf7;
+  --ink: #191713;
+  --ink-2: #3b372f;
+  --muted: #6e6555;
+  --line: #ddd2ba;
+  --lab: #123a3f;
+  --lab-2: #0c2a2e;
+  --signal: #c1462a;
+  --measure: #2c6b60;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #131a19;
+  --paper-2: #182220;
+  --card: #1b2422;
+  --ink: #f2ecdd;
+  --ink-2: #d9d2c2;
+  --muted: #9aa396;
+  --line: #2c3a36;
+  --lab: #0b1f21;
+  --lab-2: #081719;
+  --signal: #e2704f;
+  --measure: #5fa79a;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(to right, rgba(18, 58, 63, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(18, 58, 63, 0.028) 1px, transparent 1px);
+  background-size: 32px 32px;
+  color: var(--ink);
+}
+
+h1, h2, h3, .brand, .display, .section-heading h2, .proposal-heading h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+h1 { font-weight: 850; }
+h2 { font-weight: 780; }
+h3 { font-weight: 700; }
+p, li { text-wrap: pretty; }
+
+/* A lab bench has an edge; the previous soft 20px radii read as “app”. */
+.card, .pathway, .metric, .module-preview, .deliverable {
+  border-radius: var(--radius);
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(25, 23, 19, 0.04), 0 10px 24px -20px rgba(25, 23, 19, 0.5);
+}
+
+/* Hero: ink panel, ruled like a bench mat, finished with a saffron edge. */
+.hero {
+  background:
+    radial-gradient(120% 140% at 88% 0%, rgba(193, 70, 42, 0.12), transparent 56%),
+    linear-gradient(160deg, #123a3f 0%, #0c2a2e 62%, #091f22 100%);
+  color: #f4efe2;
+  border-block-end: 3px solid var(--saffron);
+  border-radius: 0;
+}
+.hero h1 { font-family: var(--font-display); font-weight: 850; }
+.hero .muted, .hero p.muted { color: rgba(244, 239, 226, 0.74); }
+
+/* ---- new primitives ---------------------------------------------------- */
+
+/* The worksheet sheet: a bordered block with a printed corner index. */
+.sheet {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+}
+.sheet > .sheet-index {
+  position: absolute;
+  inset-block-start: -0.7rem;
+  inset-inline-start: 1rem;
+  background: var(--card);
+  padding-inline: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  color: var(--measure);
+}
+
+/* Margin note, like a pencil remark beside a printed line. */
+.margin-note {
+  font-family: var(--font-display);
+  font-size: 0.84rem;
+  line-height: 1.8;
+  color: var(--muted);
+  border-inline-start: 2px solid var(--saffron);
+  padding-inline-start: 0.85rem;
+}
+
+/* Rubber stamp — for status, not for decoration. */
+.stamp {
+  display: inline-block;
+  transform: rotate(-1.5deg);
+  border: 1.5px solid var(--signal);
+  color: var(--signal);
+  border-radius: 3px;
+  padding: 0.16rem 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 760;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+/* Datum line: monospaced key/value pairs, like a lab label. */
+.datum {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.2rem 0.75rem;
+  font-size: 0.82rem;
+}
+.datum dt { color: var(--muted); font-family: var(--font-display); font-weight: 650; }
+.datum dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+/* Answer options: numbered rows, not pills — easier to scan on paper. */
+.qopts { display: grid; gap: 0.5rem; }
+.qopts > button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  text-align: start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+.qopts > button:hover { border-color: var(--measure); transform: translateX(-2px); }
+.qopts > button > .key {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 2px;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 750;
+  color: var(--measure);
+}
+.qopts > button:hover > .key { background: var(--measure); color: #fff; border-color: var(--measure); }
+
+/* Focus must survive a projector: 2px signal ring, 3px offset. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Swapped fragments arrive like a fresh sheet. */
+#quiz-area > *, #quiz-progress > * {
+  animation: sheet-in 0.26s ease-out both;
+}
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #quiz-area > *, #quiz-progress > * { animation: none; }
+  .qopts > button:hover { transform: none; }
+}

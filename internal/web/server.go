@@ -349,7 +349,9 @@ func (s *Server) handleQuizAnswer(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		b.WriteString(frag)
-		fmt.Fprintf(&b, `<template hx type="partial" hx-target="#quiz-progress" hx-swap="innerHTML">%s</template>`, prog)
+		// htmx 4: <hx-partial> replaces the old <template hx type="partial">
+		// convention. Partials swap after the main content, in document order.
+		fmt.Fprintf(&b, `<hx-partial hx-target="#quiz-progress" hx-swap="innerMorph">%s</hx-partial>`, prog)
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		_, _ = w.Write([]byte(b.String()))
 		return
