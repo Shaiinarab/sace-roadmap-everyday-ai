@@ -50,6 +50,8 @@ jobs:
           if grep -RniE '<(script|link)[^>]+(src|href)="https?://' dist --include='*.html'; then
             echo "External runtime dependency found"; exit 1
           fi
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4

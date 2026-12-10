@@ -69,7 +69,7 @@ go run ./cmd/server freeze dist
 
 - [پورتال انجمن مهندسی کامپیوتر زند](https://shaiinarab.github.io/zand-ce-hub/)
 - [بوت‌کرفت — سیستم‌عامل و بازیابی امن](https://shaiinarab.github.io/zand-ce-event-bootcraft/)
-- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/zand-ce-event-web3/)
+- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-web3/)
 
 ## توسعه و بررسی
 
@@ -97,7 +97,7 @@ go run ./cmd/server freeze dist
 - [Bootcraft — Systems & Linux](https://shaiinarab.github.io/zand-ce-event-bootcraft/)
 - [Zand Researcher — Research Skills](https://shaiinarab.github.io/zand-ce-roadmap-research/)
 - [CE English — Technical English](https://shaiinarab.github.io/zand-ce-course-technical-english/)
-- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/zand-ce-event-web3/)
+- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-web3/)
 - [Quantitative Finance Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-quant/)
 - [FinTech Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-fintech/)
 
