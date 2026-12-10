@@ -68,7 +68,7 @@ go run ./cmd/server freeze dist
 این کارگاه مستقل است و از طریق پورتال انجمن به دو مسیر آموزشی دیگر متصل می‌شود:
 
 - [پورتال انجمن مهندسی کامپیوتر زند](https://shaiinarab.github.io/sace-hub/)
-- [بوت‌کرفت — سیستم‌عامل و بازیابی امن](https://shaiinarab.github.io/sace-event-bootcraft/)
+- [لینوکس — نصب، بوت امن و بازیابی](https://shaiinarab.github.io/sace-roadmap-linux/)
 - [Web3 & DeFi Roadmap](https://shaiinarab.github.io/sace-roadmap-web3/)
 
 ## توسعه و بررسی
@@ -94,7 +94,6 @@ go run ./cmd/server freeze dist
 این مسیر مستقل است، اما از هسته مشترک مهارت‌ها و معیارهای تحویل در [Zand CE Hub](https://shaiinarab.github.io/sace-hub/) و [معماری یادگیری میان‌رشته‌ای](https://github.com/Shaiinarab/sace-hub/blob/main/06-research/learning-architecture.md) پیروی می‌کند.
 
 - [Workshop Zero — AI & Agent Engineering](https://shaiinarab.github.io/sace-roadmap-everyday-ai/)
-- [Bootcraft — Systems & Linux](https://shaiinarab.github.io/sace-event-bootcraft/)
 - [Zand Researcher — Research Skills](https://shaiinarab.github.io/sace-roadmap-research/)
 - [CE English — Technical English](https://shaiinarab.github.io/sace-course-technical-english/)
 - [Web3 & DeFi Roadmap](https://shaiinarab.github.io/sace-roadmap-web3/)
