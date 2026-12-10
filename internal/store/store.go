@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"workshop-zero/internal/quiz"
+	"sace-roadmap-everyday-ai/internal/quiz"
 )
 
 // Event is one append-only record in the JSONL log.

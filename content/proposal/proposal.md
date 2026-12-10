@@ -92,6 +92,6 @@
 - [Stanford CS329Z — Engineering AI Agents](https://cs329z.stanford.edu/)
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 
-## اتصال به Zand CE
+## اتصال به SACE
 
 این مسیر مستقل است و از هسته مشترک [SACE Hub](https://shaiinarab.github.io/sace-hub/) پیروی می‌کند. تیم‌های میان‌رشته‌ای می‌توانند از مسیرهای پژوهش، انگلیسی فنی، سیستم، امنیت، نرم‌افزار، Quant، FinTech و Web3 عضو بگیرند. جزئیات در [معماری یادگیری مشترک](https://github.com/Shaiinarab/sace-hub/blob/main/06-research/learning-architecture.md) آمده است.

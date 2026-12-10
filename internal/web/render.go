@@ -2,14 +2,14 @@ package web
 
 import (
 	"bytes"
-	"workshop-zero/internal/plan"
+	"sace-roadmap-everyday-ai/internal/plan"
 	"fmt"
 	"html/template"
 	"io/fs"
 	"net/http"
 	"strings"
 
-	webfs "workshop-zero/web"
+	webfs "sace-roadmap-everyday-ai/web"
 )
 
 // Renderer holds every template parsed once at boot. All HTML is produced here
@@ -95,7 +95,7 @@ func (r *Renderer) RenderString(name string, data any) (string, error) {
 // assetURL points at a file under /static. In server mode it is root-absolute;
 // in the frozen build it is relative to the current document, so the same
 // templates work at a domain root and under a project subpath such as
-// /workshop-zero/.
+// /sace-roadmap-everyday-ai/.
 func assetURL(data any, p string) string {
 	root := rootOf(data)
 	if root == "" {

@@ -1,4 +1,4 @@
-module workshop-zero
+module sace-roadmap-everyday-ai
 
 go 1.27
 

@@ -1,4 +1,4 @@
-name: Build and deploy Workshop Zero
+name: Build and deploy Everyday AI
 on:
   push:
     branches: [main]

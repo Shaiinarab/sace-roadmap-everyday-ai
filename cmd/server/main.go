@@ -9,9 +9,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"workshop-zero/internal/plan"
-	"workshop-zero/internal/store"
-	"workshop-zero/internal/web"
+	"sace-roadmap-everyday-ai/internal/plan"
+	"sace-roadmap-everyday-ai/internal/store"
+	"sace-roadmap-everyday-ai/internal/web"
 )
 
 func main() {
@@ -57,6 +57,6 @@ func main() {
 		WriteTimeout: 0,
 		IdleTimeout:  120 * time.Second,
 	}
-	fmt.Printf("workshop-zero listening on %s\n", *addr)
+	fmt.Printf("sace-roadmap-everyday-ai listening on %s\n", *addr)
 	log.Fatal(httpSrv.ListenAndServe())
 }

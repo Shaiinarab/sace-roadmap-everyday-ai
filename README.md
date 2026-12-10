@@ -89,12 +89,12 @@ go run ./cmd/server freeze dist
 - وضعیت دسترسی ابزارها و سهمیه رایگان باید پیش از هر اجرای واقعی دوباره بررسی شود.
 
 
-## اتصال به اکوسیستم Zand CE
+## اتصال به اکوسیستم SACE
 
 این مسیر مستقل است، اما از هسته مشترک مهارت‌ها و معیارهای تحویل در [SACE Hub](https://shaiinarab.github.io/sace-hub/) و [معماری یادگیری میان‌رشته‌ای](https://github.com/Shaiinarab/sace-hub/blob/main/06-research/learning-architecture.md) پیروی می‌کند.
 
-- [Workshop Zero — AI & Agent Engineering](https://shaiinarab.github.io/sace-roadmap-everyday-ai/)
-- [Zand Researcher — Research Skills](https://shaiinarab.github.io/sace-roadmap-research/)
+- [Everyday AI — AI & Agent Engineering](https://shaiinarab.github.io/sace-roadmap-everyday-ai/)
+- [Researcher — Research Skills](https://shaiinarab.github.io/sace-roadmap-research/)
 - [CE English — Technical English](https://shaiinarab.github.io/sace-course-technical-english/)
 - [Web3 & DeFi Roadmap](https://shaiinarab.github.io/sace-roadmap-web3/)
 - [Quantitative Finance Roadmap](https://shaiinarab.github.io/sace-roadmap-quant/)

@@ -13,10 +13,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"workshop-zero/internal/plan"
-	"workshop-zero/internal/quiz"
-	"workshop-zero/internal/store"
-	webfs "workshop-zero/web"
+	"sace-roadmap-everyday-ai/internal/plan"
+	"sace-roadmap-everyday-ai/internal/quiz"
+	"sace-roadmap-everyday-ai/internal/store"
+	webfs "sace-roadmap-everyday-ai/web"
 )
 
 // Freeze exports a static snapshot: the same templates, with the quiz scored in

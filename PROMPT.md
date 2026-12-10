@@ -1,4 +1,4 @@
-# PROMPT.md — Workshop Zero Preview (v3)
+# PROMPT.md — Everyday AI Preview (v3)
 # «کارگاه صفر: مسیرتو پیدا کن» — one-binary Go + htmx 4 + TypeScript 7
 Verified against the live web on 2026-11-11. Re-verify anything marked [VERIFY].
 
@@ -43,7 +43,7 @@ You are a senior Go engineer + htmx craftsman + content architect. Build a
 
 ## 3) Repo layout
 ```
-workshop-zero/
+sace-roadmap-everyday-ai/
 ├── PROMPT.md  README.md (fa)  LICENSE (MIT)
 ├── go.mod                     # go 1.27; deps: stdlib + github.com/skip2/go-qrcode only
 ├── cmd/server/main.go         # flags: -addr, -data, freeze subcommand

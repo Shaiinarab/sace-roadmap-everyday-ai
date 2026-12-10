@@ -17,11 +17,11 @@ import (
 
 	qrcode "github.com/skip2/go-qrcode"
 
-	"workshop-zero/content"
-	"workshop-zero/internal/plan"
-	"workshop-zero/internal/quiz"
-	"workshop-zero/internal/store"
-	webfs "workshop-zero/web"
+	"sace-roadmap-everyday-ai/content"
+	"sace-roadmap-everyday-ai/internal/plan"
+	"sace-roadmap-everyday-ai/internal/quiz"
+	"sace-roadmap-everyday-ai/internal/store"
+	webfs "sace-roadmap-everyday-ai/web"
 )
 
 type Server struct {
