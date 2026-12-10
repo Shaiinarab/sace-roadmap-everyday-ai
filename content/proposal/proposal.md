@@ -94,4 +94,4 @@
 
 ## اتصال به Zand CE
 
-این مسیر مستقل است و از هسته مشترک [Zand CE Hub](https://shaiinarab.github.io/zand-ce-association/) پیروی می‌کند. تیم‌های میان‌رشته‌ای می‌توانند از مسیرهای پژوهش، انگلیسی فنی، سیستم، امنیت، نرم‌افزار، Quant، FinTech و Web3 عضو بگیرند. جزئیات در [معماری یادگیری مشترک](https://github.com/Shaiinarab/zand-ce-association/blob/main/06-research/learning-architecture.md) آمده است.
+این مسیر مستقل است و از هسته مشترک [Zand CE Hub](https://shaiinarab.github.io/zand-ce-hub/) پیروی می‌کند. تیم‌های میان‌رشته‌ای می‌توانند از مسیرهای پژوهش، انگلیسی فنی، سیستم، امنیت، نرم‌افزار، Quant، FinTech و Web3 عضو بگیرند. جزئیات در [معماری یادگیری مشترک](https://github.com/Shaiinarab/zand-ce-hub/blob/main/06-research/learning-architecture.md) آمده است.

@@ -21,7 +21,7 @@
 - هدف ۱۰۰ شرکت‌کننده، مجموع نوبت‌های ترم است؛ نه حضور هم‌زمان ۱۰۰ نفر. محل و ظرفیت هر نوبت باید پیش از اعلام تأیید شود.
 - با کمتر از ۲۰ رایانه، تمرین‌ها تیمی و چرخشی طراحی می‌شوند؛ تعداد دستگاه‌های سالم هنوز باید بررسی شود.
 - تیم رسمی کمتر از ۵ نفر می‌ماند؛ نقش‌های کوچک دانشجویی چرخشی‌اند و جای متخصص یا مسئول ایمنی را نمی‌گیرند.
-- مدل مشترک همه مسیرهای انجمن در [چارچوب برنامه‌ریزی](https://github.com/Shaiinarab/zand-ce-association/blob/main/06-research/program-planning.md) آمده است.
+- مدل مشترک همه مسیرهای انجمن در [چارچوب برنامه‌ریزی](https://github.com/Shaiinarab/zand-ce-hub/blob/main/06-research/program-planning.md) آمده است.
 - ابزارها قابل جایگزینی‌اند؛ هیچ سرویس تجاری، API پولی یا GPU اختصاصی پیش‌نیاز اجباری نیست.
 - متن‌باز و قابل نصب اولویت دارند؛ سرویس‌های رایگان محدود با وضعیت دسترسی و جایگزین مشخص معرفی می‌شوند.
 - فایل تمرین و مسیر آفلاین برای شرایط اینترنت ناپایدار آماده می‌شود.
@@ -67,9 +67,9 @@ go run ./cmd/server freeze dist
 
 این کارگاه مستقل است و از طریق پورتال انجمن به دو مسیر آموزشی دیگر متصل می‌شود:
 
-- [پورتال انجمن مهندسی کامپیوتر زند](https://shaiinarab.github.io/zand-ce-association/)
-- [بوت‌کرفت — سیستم‌عامل و بازیابی امن](https://shaiinarab.github.io/bootcraft-workshops/)
-- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/web3-roadmap/)
+- [پورتال انجمن مهندسی کامپیوتر زند](https://shaiinarab.github.io/zand-ce-hub/)
+- [بوت‌کرفت — سیستم‌عامل و بازیابی امن](https://shaiinarab.github.io/zand-ce-event-bootcraft/)
+- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/zand-ce-event-web3/)
 
 ## توسعه و بررسی
 
@@ -91,14 +91,14 @@ go run ./cmd/server freeze dist
 
 ## اتصال به اکوسیستم Zand CE
 
-این مسیر مستقل است، اما از هسته مشترک مهارت‌ها و معیارهای تحویل در [Zand CE Hub](https://shaiinarab.github.io/zand-ce-association/) و [معماری یادگیری میان‌رشته‌ای](https://github.com/Shaiinarab/zand-ce-association/blob/main/06-research/learning-architecture.md) پیروی می‌کند.
+این مسیر مستقل است، اما از هسته مشترک مهارت‌ها و معیارهای تحویل در [Zand CE Hub](https://shaiinarab.github.io/zand-ce-hub/) و [معماری یادگیری میان‌رشته‌ای](https://github.com/Shaiinarab/zand-ce-hub/blob/main/06-research/learning-architecture.md) پیروی می‌کند.
 
-- [Workshop Zero — AI & Agent Engineering](https://shaiinarab.github.io/workshop-zero/)
-- [Bootcraft — Systems & Linux](https://shaiinarab.github.io/bootcraft-workshops/)
-- [Zand Researcher — Research Skills](https://shaiinarab.github.io/zand-researcher/)
-- [CE English — Technical English](https://shaiinarab.github.io/ce-english/)
-- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/web3-roadmap/)
-- [Quantitative Finance Roadmap](https://shaiinarab.github.io/Quant-roadmap/)
-- [FinTech Roadmap](https://shaiinarab.github.io/Fintech-roadmap/)
+- [Workshop Zero — AI & Agent Engineering](https://shaiinarab.github.io/zand-ce-event-workshop-zero/)
+- [Bootcraft — Systems & Linux](https://shaiinarab.github.io/zand-ce-event-bootcraft/)
+- [Zand Researcher — Research Skills](https://shaiinarab.github.io/zand-ce-roadmap-research/)
+- [CE English — Technical English](https://shaiinarab.github.io/zand-ce-course-technical-english/)
+- [Web3 & DeFi Roadmap](https://shaiinarab.github.io/zand-ce-event-web3/)
+- [Quantitative Finance Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-quant/)
+- [FinTech Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-fintech/)
 
 تیم‌های پروژه بر اساس مسئله شکل می‌گیرند؛ دانشجوها می‌توانند از چند مسیر عضو بگیرند و با Project Brief، interfaceهای روشن و بازبینی همتا همکاری کنند.
