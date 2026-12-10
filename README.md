@@ -91,7 +91,7 @@ go run ./cmd/server freeze dist
 
 ## اتصال به اکوسیستم Zand CE
 
-این مسیر مستقل است، اما از هسته مشترک مهارت‌ها و معیارهای تحویل در [Zand CE Hub](https://shaiinarab.github.io/sace-hub/) و [معماری یادگیری میان‌رشته‌ای](https://github.com/Shaiinarab/sace-hub/blob/main/06-research/learning-architecture.md) پیروی می‌کند.
+این مسیر مستقل است، اما از هسته مشترک مهارت‌ها و معیارهای تحویل در [SACE Hub](https://shaiinarab.github.io/sace-hub/) و [معماری یادگیری میان‌رشته‌ای](https://github.com/Shaiinarab/sace-hub/blob/main/06-research/learning-architecture.md) پیروی می‌کند.
 
 - [Workshop Zero — AI & Agent Engineering](https://shaiinarab.github.io/sace-roadmap-everyday-ai/)
 - [Zand Researcher — Research Skills](https://shaiinarab.github.io/sace-roadmap-research/)
