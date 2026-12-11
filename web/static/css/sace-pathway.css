@@ -1,4 +1,3 @@
-:root{--panel:var(--card);--panel2:var(--paper-2);--text:var(--ink)}
 /* SACE pathway standard: beginner card + diagnostic + where-to-continue.
    Shared across all roadmaps. Uses each page's own accent var. */
 .sace-start,.sace-diag,.sace-next{border:1px solid var(--line);border-radius:var(--radius,20px);padding:26px;margin:0 0 20px;background:var(--panel)}
@@ -40,3 +39,50 @@
 .sace-link span{color:var(--muted);font-size:13px}
 .sace-next .sace-links{margin-top:8px}
 [hidden]{display:none!important}
+
+/* ---- v2: pathway chrome + responsive polish (same file for every roadmap) ---- */
+.sace-bar{position:sticky;top:0;z-index:60;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;
+  padding:8px 12px;margin:0 0 18px;background:color-mix(in srgb,var(--bg,#021632) 88%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);border-radius:0 0 14px 14px}
+.sace-bar::-webkit-scrollbar{display:none}
+.sace-bar a{white-space:nowrap;font-size:12.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.sace-bar a:hover{border-color:var(--accent,var(--mint,#18a5db));color:var(--accent,var(--mint,#18a5db))}
+.sace-bar a .n{font:700 10px system-ui;letter-spacing:.08em;color:var(--accent,var(--mint,#18a5db));margin-inline-end:5px}
+.sace-start,.sace-diag,.sace-next{position:relative;overflow:hidden}
+.sace-start::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent,var(--mint,#18a5db)),transparent 70%)}
+.sace-start h2,.sace-diag h2,.sace-next h2{line-height:1.5}
+.sace-link,.sace-reqs li{transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.sace-link:hover,.sace-reqs li:hover{transform:translateY(-2px)}
+.sace-opt{-webkit-tap-highlight-color:transparent;min-height:44px}
+.sace-btn{min-height:44px}
+.sace-progress{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 0}
+.sace-progress i{width:22px;height:5px;border-radius:99px;background:var(--line)}
+.sace-progress i.on{background:var(--accent,var(--mint,#18a5db))}
+@media(max-width:720px){
+  .sace-start,.sace-diag,.sace-next{padding:18px 16px;border-radius:16px}
+  .sace-reqs{grid-template-columns:1fr}
+  .sace-links{grid-template-columns:1fr}
+  .sace-bar{top:0;padding:7px 8px;gap:5px}
+  .sace-bar a{font-size:11.5px;padding:6px 10px}
+  .sace-q{padding:14px}
+  .sace-opt{font-size:13.5px;padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){.sace-link:hover,.sace-reqs li:hover{transform:none}}
+
+/* v3 — a11y: touch targets, skip link, mobile nav */
+.skip{position:absolute;top:-3rem;right:1rem;z-index:60;background:var(--accent,#7fd1ff);color:#04101a;padding:10px 16px;border-radius:10px;font-weight:800;text-decoration:none}
+.skip:focus{top:12px}
+@media (max-width:900px){
+  .navlinks{gap:10px}
+  .navlinks a,.nav-cta,.brand{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px}
+}
+@media (max-width:760px){
+  .navlinks{display:none!important}
+  .nav-cta{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
+  .brand{min-height:44px}
+  .sace-bar a{min-height:44px}
+}
+
+/* v3b — ecosystem link rows also get touch-sized targets */
+.ecosystem a,.ecosystem-links a,.ecosystem-grid a{min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:900px){.ecosystem a,.ecosystem-links a,.ecosystem-grid a{min-height:44px;padding:6px 4px}}
