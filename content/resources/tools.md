@@ -42,7 +42,7 @@
 - **[Ollama](https://github.com/ollama/ollama):** شروع ساده برای اجرای مدل محلی و ارائه API.
 - **[llama.cpp](https://github.com/ggml-org/llama.cpp):** اجرای مدل‌های GGUF با کنترل بیشتر روی CPU/GPU و quantization.
 - **[LM Studio](https://lmstudio.ai/):** رابط دسکتاپ برای دریافت و آزمایش مدل‌های محلی؛ رایگان اما اختصاصی.
-- **[Jan](https://github.com/JanAI-ai/jan):** دستیار دسکتاپ local-first.
+- **[Jan](https://github.com/janhq/jan):** دستیار دسکتاپ local-first.
 - **[LocalAI](https://github.com/mudler/LocalAI):** API سازگار برای اجرای محلی مدل‌های متنوع.
 - **[vLLM](https://github.com/vllm-project/vllm):** serving با throughput بالا؛ مناسب مسیر سرور و پیشرفته.
 - **[SGLang](https://github.com/sgl-project/sglang):** runtime و serving پیشرفته.
