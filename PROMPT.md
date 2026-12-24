@@ -1,5 +1,5 @@
 # PROMPT.md — Everyday AI Preview (v3)
-# «کارگاه صفر: مسیرتو پیدا کن» — one-binary Go + htmx 4 + TypeScript 7
+# «کارگاه صفر: مسیرتو پیدا کن» — one-binary Go 1.27.5 + htmx 4.0.2 + TypeScript 7.1.2
 Verified against the live web on 2026-12-25. Re-verify anything marked [VERIFY].
 
 ## 0) Role & Mission
@@ -24,7 +24,7 @@ You are a senior Go engineer + htmx craftsman + content architect. Build a
 | htmx ships LLM skills | Official skill files: `htmx-guidance`, `htmx-debugging`, `htmx-extension-authoring`, `htmx-upgrade-from-htmx2`. **Fetch and read them before coding.** Upgrade checker: `npx htmx.org@4.0.2 upgrade-check -- ./web/templates` | same announcement |
 | TypeScript 7 STABLE | GA 2026-07-08 as `typescript@7` with normal `tsc` (Go-native port, ~10× faster, shared-memory parallel). 7.1 Beta 2026-10-20 restores compiler API (we don't need it — compiler-only use). `tsgo` name lives on only in `@typescript/native-preview` nightlies. | https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ |
 | TS7 defaults | `strict:true`, `module:esnext`, `rootDir:./` (set `rootDir:"src"`), `types:[]` (list explicitly), es5/node10 resolution removed, `--checkers`/`--builders`/`--singleThreaded` flags. No bundler needed: emit plain ES modules. | https://devblogs.microsoft.com/typescript/announcing-typescript-7-0-beta/ |
-| Go 1.27 | Released Aug 2026: generic methods, `encoding/json/v2`, stdlib `uuid`, faster allocation. Use stdlib `net/http` ServeMux patterns (`mux.Handle("POST /quiz/{id}/answer", …)`), `embed.FS`, `html/template`, `http.ResponseController` for SSE flushing. **No web framework.** | https://go.dev/doc/go1.27 |
+| Go 1.27.5 (language level 1.27.0) | Go 1.27 released Aug 2026; build toolchain pinned to patch 1.27.5: generic methods, `encoding/json/v2`, stdlib `uuid`, faster allocation. Use stdlib `net/http` ServeMux patterns (`mux.Handle("POST /quiz/{id}/answer", …)`), `embed.FS`, `html/template`, `http.ResponseController` for SSE flushing. **No web framework.** | https://go.dev/doc/go1.27 |
 | Cloudflare Quick Tunnel | `cloudflared tunnel --url http://localhost:8080` → public `*.trycloudflare.com` URL. **Free, no account, no domain.** Ephemeral — perfect for class demos. | https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/ |
 | Render free tier | **No credit card.** 750 instance-hours/month, spins down after 15 min idle (cold start ~1 min — keep binary tiny). Native Go or Docker, auto-deploy from GitHub. | https://render.com/docs/free |
 | Hosting traps 2026 | Koyeb free now **requires a payment card**; HF Spaces Docker/Gradio **paid since July 2026**; Fly ≈ $2/mo. Do NOT use them. GitHub Pages is free and Iran-accessible (GitHub OFAC license since 2021). | https://www.srvrlss.io/provider/koyeb/ , https://snapdeploy.dev/blog/free-cloud-deployment-platforms-2026-comparison |
@@ -45,7 +45,7 @@ You are a senior Go engineer + htmx craftsman + content architect. Build a
 ```
 sace-roadmap-everyday-ai/
 ├── PROMPT.md  README.md (fa)  LICENSE (MIT)
-├── go.mod                     # go 1.27; deps: stdlib + github.com/skip2/go-qrcode only
+├── go.mod                     # go 1.27.0; toolchain go1.27.5; deps: stdlib + github.com/skip2/go-qrcode only
 ├── cmd/server/main.go         # flags: -addr, -data, freeze subcommand
 ├── internal/
 │   ├── web/                   # handlers, SSE hub, fragment rendering
@@ -66,7 +66,7 @@ sace-roadmap-everyday-ai/
 the binary. `CGO_ENABLED=0`. Persistence = JSONL file + memory (free-tier
 ephemeral disk is fine; export button for facilitator). SSE hub with
 `http.ResponseController{}.Flush()`, heartbeats every 25s, auto-reconnect.
-**htmx 4:** self-hosted pinned 4.0.0. Use `:inherited` explicitly; new event
+**htmx 4:** self-hosted pinned 4.0.2. Use `:inherited` explicitly; new event
 names only; `hx-status:422` to swap validation errors into the form;
 `<hx-partial>` when one response updates ≥2 targets; `innerMorph` for bars/
 counters; `hx-preload` on hover for session cards; `hx-action`+`hx-method` on
@@ -120,7 +120,7 @@ B. **Instant public preview (30 seconds, no account):**
    with the class. Ideal for the lab PC / your own machine.
 C. **Free cloud (no card):** push to GitHub → Render free web service via
    `render.yaml` (Docker). Multi-stage Dockerfile:
-   node:24-alpine (npm ci → tsc → vendor htmx/fonts) → golang:1.27-alpine
+   node:24-alpine (npm ci → tsc → vendor htmx/fonts) → golang:1.27.5-alpine
    (CGO_ENABLED=0 go build) → scratch. Target image < 25 MB. Note the 15-min
    sleep: add a «بیدارباش» warm-up ping note in README for demo days.
 D. **Permanent Iran-friendly mirror:** `go run ./cmd/server freeze` exports a
