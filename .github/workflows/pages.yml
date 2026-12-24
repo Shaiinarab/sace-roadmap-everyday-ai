@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
         with:
-          go-version: '1.27'
+          go-version: '1.27.5'
           cache: true
           cache-dependency-path: go.sum
       - uses: actions/setup-node@v5
@@ -42,8 +42,9 @@ jobs:
       - name: HTMX 4 upgrade check
         run: npm run check:htmx
       - name: Build static site
-        run: go run ./cmd/server freeze dist
-        cp llms.txt dist/llms.txt
+        run: |
+          go run ./cmd/server freeze dist
+          cp llms.txt dist/llms.txt
       - name: Verify static output
         run: |
           test -s dist/index.html
