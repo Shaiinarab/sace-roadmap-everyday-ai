@@ -1,4 +1,4 @@
-name: Refresh dependency lockfile
+name: Refresh lockfile and vendored assets
 
 on:
   push:
@@ -19,14 +19,17 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - name: Regenerate npm lockfile
-        run: npm install --package-lock-only --ignore-scripts --no-audit
-      - name: Commit lockfile
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Refresh vendored htmx and fonts
+        run: npm run vendor
+      - name: Commit generated lock and assets
         run: |
-          if ! git diff --quiet -- package-lock.json; then
+          if ! git diff --quiet -- package-lock.json web/static/vendor/runtime web/static/fonts; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add package-lock.json
-            git commit -m "chore(deps): refresh npm lockfile"
+            git add package-lock.json web/static/vendor/runtime web/static/fonts
+            git commit -m "chore(assets): refresh htmx 4.0.2 vendor files"
             git push
           fi
