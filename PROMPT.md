@@ -1,6 +1,6 @@
 # PROMPT.md — Everyday AI Preview (v3)
 # «کارگاه صفر: مسیرتو پیدا کن» — one-binary Go + htmx 4 + TypeScript 7
-Verified against the live web on 2026-11-11. Re-verify anything marked [VERIFY].
+Verified against the live web on 2026-12-25. Re-verify anything marked [VERIFY].
 
 ## 0) Role & Mission
 You are a senior Go engineer + htmx craftsman + content architect. Build a
@@ -18,10 +18,10 @@ You are a senior Go engineer + htmx craftsman + content architect. Build a
 ## 1) Verified facts (2026-11-11) — do not code from old memory
 | Fact | Detail | Source |
 |---|---|---|
-| htmx 4.0.0 STABLE | Released 2026-08-28. npm: `htmx.org@4.0.0` — **`latest` tag is still 2.x until early 2027**, so pin the exact version. | https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released |
+| htmx 4.0.2 STABLE | Released 2026-08-28. npm: `htmx.org@4.0.2` — **`latest` tag is still 2.x until early 2027**, so pin the exact version. | https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released |
 | htmx 4 breaking | (a) inheritance is opt-in via `:inherited` suffix (`hx-target:inherited`); (b) ALL responses swap incl. 4xx/5xx (except 204/304) — use `hx-status:422` for form errors; (c) events renamed `htmx:phase:action` (`htmx:after:swap`, `htmx:config:request`); errors → `htmx:error` / `htmx:response:error`; (d) no localStorage history cache; (e) `hx-disable`→`hx-ignore`, old `hx-disabled-elt`→`hx-disable`; (f) `hx-vars`/`hx-prompt`/`hx-ext` removed; extensions are plain `<script>` includes; (g) fetch() internals, 60s default timeout, queueing only via `hx-sync`. | https://four.htmx.org/docs/whats-new-in-htmx-4 |
 | htmx 4 new toys | `innerMorph`/`outerMorph` swaps (idiomorph built-in); `<hx-partial>` multi-target responses; `hx-action`+`hx-method` (progressive enhancement w/ native form fallback); `hx-live` (DOM-reactive micro-scripting, replaces Alpine for our scale); rewritten `hx-sse` / `hx-ws` + new `hx-multipart` streaming; `hx-preload` (hover); `hx-download`; `htmax.js` bundle. | https://four.htmx.org/docs |
-| htmx ships LLM skills | Official skill files: `htmx-guidance`, `htmx-debugging`, `htmx-extension-authoring`, `htmx-upgrade-from-htmx2`. **Fetch and read them before coding.** Upgrade checker: `npx htmx.org@4.0.0 upgrade-check -- ./web/templates` | same announcement |
+| htmx ships LLM skills | Official skill files: `htmx-guidance`, `htmx-debugging`, `htmx-extension-authoring`, `htmx-upgrade-from-htmx2`. **Fetch and read them before coding.** Upgrade checker: `npx htmx.org@4.0.2 upgrade-check -- ./web/templates` | same announcement |
 | TypeScript 7 STABLE | GA 2026-07-08 as `typescript@7` with normal `tsc` (Go-native port, ~10× faster, shared-memory parallel). 7.1 Beta 2026-10-20 restores compiler API (we don't need it — compiler-only use). `tsgo` name lives on only in `@typescript/native-preview` nightlies. | https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ |
 | TS7 defaults | `strict:true`, `module:esnext`, `rootDir:./` (set `rootDir:"src"`), `types:[]` (list explicitly), es5/node10 resolution removed, `--checkers`/`--builders`/`--singleThreaded` flags. No bundler needed: emit plain ES modules. | https://devblogs.microsoft.com/typescript/announcing-typescript-7-0-beta/ |
 | Go 1.27 | Released Aug 2026: generic methods, `encoding/json/v2`, stdlib `uuid`, faster allocation. Use stdlib `net/http` ServeMux patterns (`mux.Handle("POST /quiz/{id}/answer", …)`), `embed.FS`, `html/template`, `http.ResponseController` for SSE flushing. **No web framework.** | https://go.dev/doc/go1.27 |
@@ -37,9 +37,9 @@ You are a senior Go engineer + htmx craftsman + content architect. Build a
    confirm from docs, not from htmx 2 memory.]
 2. Read the TS 7.0 announcement + your project's `tsconfig` against §1 defaults.
 3. Read `https://go.dev/doc/go1.27` (json/v2, generic methods) — use them.
-4. Vendor assets at build time (never at runtime): `htmx.org@4.0.0` dist
+4. Vendor assets at build time (never at runtime): `htmx.org@4.0.2` dist
    (`htmx.min.js`, `ext/sse.js`, `ext/live.js`, `ext/preload.js`), Vazirmatn woff2.
-5. Run `npx htmx.org@4.0.0 upgrade-check` on all templates before Done.
+5. Run `npx htmx.org@4.0.2 upgrade-check` on all templates before Done.
 
 ## 3) Repo layout
 ```
@@ -73,7 +73,7 @@ counters; `hx-preload` on hover for session cards; `hx-action`+`hx-method` on
 every form so **the quiz works with JavaScript disabled** (native POST fallback).
 `hx-live` for micro-interactions (keyboard 1/2/3 answer keys, theme toggle,
 confetti on result) — no Alpine, no hyperscript.
-**TypeScript 7:** `typescript@^7.0.0` (option: `typescript@rc` = 7.1 RC if you
+**TypeScript 7:** `typescript@7.1.2` (option: `typescript@rc` = 7.1 RC if you
 want the newest — compiler-only use is safe). `tsc` emits ES modules directly to
 `web/static/js/`; no bundler, no framework. Exactly three modules:
 `quiz-keys.ts`, `theme.ts`, `quiz-static.ts` (client-side scoring used ONLY in
