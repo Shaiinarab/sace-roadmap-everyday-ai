@@ -85,10 +85,12 @@ go run ./cmd/server freeze dist
 ## توسعه و بررسی
 
 ~~~bash
+npm ci
+npm run check
+npm run vendor
 go build ./...
 go vet ./...
 go test ./...
-npx tsc -p tsconfig.json
 go run ./cmd/server freeze dist
 ~~~
 
