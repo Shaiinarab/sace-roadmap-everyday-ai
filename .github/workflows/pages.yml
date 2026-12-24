@@ -43,6 +43,7 @@ jobs:
         run: npm run check:htmx
       - name: Build static site
         run: go run ./cmd/server freeze dist
+        cp llms.txt dist/llms.txt
       - name: Verify static output
         run: |
           test -s dist/index.html

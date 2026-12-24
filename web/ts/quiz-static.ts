@@ -105,7 +105,7 @@ export function initStaticQuiz(): void {
     const q = questions[index];
     root.innerHTML = `
       <article class="card" data-static-question>
-        <div class="row between"><span class="muted small">سؤال ${index + 1} از ${questions.length}</span></div>
+        <div class="row between"><span class="muted small">سوال ${index + 1} از ${questions.length}</span></div>
         <div class="progress" style="margin:.9rem 0"><span style="width:${Math.round((index * 100) / questions.length)}%"></span></div>
         <h2>${escape(q.text)}</h2>
         <div class="qopts">

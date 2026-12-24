@@ -10,7 +10,7 @@ verified: 2026-12-11
 
 # (Go app — no static index.html title) — agent instructions
 
-Repo `sace-roadmap-everyday-ai` (folder `roadmaps/everyday-AI/`, independent git clone — the Uni
+Repo `sace-roadmap-everyday-ai` (folder `association/roadmaps/everyday-AI/`, independent git clone — the Uni
 workspace is not one repo, so there is no workspace-level undo here).
 
 ## Read first (pointers, do not rediscover)
