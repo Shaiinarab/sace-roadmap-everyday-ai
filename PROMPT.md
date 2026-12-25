@@ -6,8 +6,7 @@ Verified against the live web on 2026-12-25. Re-verify anything marked [VERIFY].
 You are a senior Go engineer + htmx craftsman + content architect. Build a
 **single-binary web app** that previews the university AI Workshops program:
 - Scope = **Workshop 00 only** (the 3-hour orientation from PROMPT-v2 §4)
-  **plus a dynamic roadmap engine** for everything that comes after (3 tracks,
-  14 sessions, personalized per quiz result, optionally AI-generated).
+  **plus a dynamic roadmap engine** for everything that comes after (19 modules across four routes: shared core 1–4, three specialist routes 5–15, and AI Product Manager 16–19 after Pilot Zero; personalized by the quiz).
 - All UI text **Persian, RTL** (`lang="fa" dir="rtl"`), tech terms in English,
   Vazirmatn font **vendored locally** (no CDN at runtime — must load in Iran
   without VPN). Filenames/code/commits in English.
@@ -15,10 +14,10 @@ You are a senior Go engineer + htmx craftsman + content architect. Build a
   stays dumb and fast. No SPA, no React, no client-side router.
 - Every demo must work with **zero live VPN dependency** and **zero paid API**.
 
-## 1) Verified facts (2026-11-11) — do not code from old memory
+## 1) Verified facts (2026-12-25) — do not code from old memory
 | Fact | Detail | Source |
 |---|---|---|
-| htmx 4.0.2 STABLE | Released 2026-08-28. npm: `htmx.org@4.0.2` — **`latest` tag is still 2.x until early 2027**, so pin the exact version. | https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released |
+| htmx 4.x stable line | htmx 4.0.0 was released 2026-08-28; this project pins patch 4.0.2. npm `latest` remains 2.x until early 2027, so pin the exact version. | https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released |
 | htmx 4 breaking | (a) inheritance is opt-in via `:inherited` suffix (`hx-target:inherited`); (b) ALL responses swap incl. 4xx/5xx (except 204/304) — use `hx-status:422` for form errors; (c) events renamed `htmx:phase:action` (`htmx:after:swap`, `htmx:config:request`); errors → `htmx:error` / `htmx:response:error`; (d) no localStorage history cache; (e) `hx-disable`→`hx-ignore`, old `hx-disabled-elt`→`hx-disable`; (f) `hx-vars`/`hx-prompt`/`hx-ext` removed; extensions are plain `<script>` includes; (g) fetch() internals, 60s default timeout, queueing only via `hx-sync`. | https://four.htmx.org/docs/whats-new-in-htmx-4 |
 | htmx 4 new toys | `innerMorph`/`outerMorph` swaps (idiomorph built-in); `<hx-partial>` multi-target responses; `hx-action`+`hx-method` (progressive enhancement w/ native form fallback); `hx-live` (DOM-reactive micro-scripting, replaces Alpine for our scale); rewritten `hx-sse` / `hx-ws` + new `hx-multipart` streaming; `hx-preload` (hover); `hx-download`; `htmax.js` bundle. | https://four.htmx.org/docs |
 | htmx ships LLM skills | Official skill files: `htmx-guidance`, `htmx-debugging`, `htmx-extension-authoring`, `htmx-upgrade-from-htmx2`. **Fetch and read them before coding.** Upgrade checker: `npx htmx.org@4.0.2 upgrade-check -- ./web/templates` | same announcement |
@@ -81,7 +80,7 @@ the frozen Pages build). `strict`, `rootDir:"web/ts"`, `types:[]`.
 
 ## 5) Product spec (be creative, ship these)
 - `/` — Hero «از مصرف‌کننده تا سازنده», dark gradient `#0B1020`, track colors
-  `#7C3AED/#06B6D4/#F59E0B`, bento of 3 tracks, 180-minute agenda timeline,
+  `#7C3AED/#06B6D4/#F59E0B`, bento of 4 routes, 180-minute agenda timeline,
   live counter «N نفر مسیرشان را پیدا کرده‌اند» (SSE + innerMorph), CTA to quiz.
 - `/quiz` — 10 Persian questions **verbatim from PROMPT-v2 §4.4**, one fragment
   per question: `POST /quiz/{id}/answer` returns next question + `<hx-partial>`
