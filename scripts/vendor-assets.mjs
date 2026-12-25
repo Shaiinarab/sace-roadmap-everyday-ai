@@ -3,7 +3,7 @@ import path from 'path';
 import {execSync} from 'child_process';
 
 const root = process.cwd();
-const v = '4.0.0';
+const v = '4.0.2';
 const base = `https://cdn.jsdelivr.net/npm/htmx.org@${v}/dist`;
 const files = [
   ['htmx.min.js', `${base}/htmx.min.js`],
