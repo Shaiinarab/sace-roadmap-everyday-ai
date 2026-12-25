@@ -29,7 +29,7 @@
       "id": "deep-research-2026",
       "type": "deep-research",
       "priority": "high",
-      "status": "claimed",
+      "status": "filled",
       "title": "Deep research: everyday AI in 2026 for Iranian students",
       "question": "Research the 2026 state of everyday AI for an Iranian university student with no credit card and no KYC. Map: (a) the 10 highest-value free/accessible resources (courses, docs, tools, communities) with URLs and access dates; (b) what changed since 2024 (new tools, standards, libraries, models); (c) dead links or outdated stages in https://shaiinarab.github.io/sace-roadmap-everyday-ai/; (d) the minimum project portfolio that proves real skill; (e) 5 creative ways AI can guide learning without replacing thinking.",
       "target_path": "wants/answers/deep-research-2026.md",
@@ -40,9 +40,22 @@
         "At least 5 concrete proposed changes cite a file or section in this repo"
       ],
       "sources_required": true,
-      "filled_by": null,
-      "filled_at": null,
-      "evidence": [],
+      "filled_by": "GPT-6 via GitHub and web research",
+      "filled_at": "2026-12-25",
+      "evidence": [
+        "https://github.com/microsoft/AI-For-Beginners",
+        "https://stanford-cs329z.github.io/",
+        "https://huggingface.co/learn",
+        "https://course.fast.ai/",
+        "https://docs.ollama.com/",
+        "https://github.com/ggml-org/llama.cpp",
+        "https://docs.openwebui.com/",
+        "https://docs.n8n.io/hosting/",
+        "https://docs.n8n.io/deploy/host-n8n/community-edition-features/",
+        "https://modelcontextprotocol.org/specification/2026-07-28/basic",
+        "https://genai.owasp.org/llm-top-10/",
+        "https://owasp.github.io/www-project-top-10-for-large-language-model-applications/"
+      ],
       "claimed_by": "GPT-6 via GitHub and web research"
     },
     {
