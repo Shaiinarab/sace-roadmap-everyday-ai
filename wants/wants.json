@@ -54,7 +54,9 @@
         "https://docs.n8n.io/deploy/host-n8n/community-edition-features/",
         "https://modelcontextprotocol.org/specification/2026-07-28/basic",
         "https://genai.owasp.org/llm-top-10/",
-        "https://owasp.github.io/www-project-top-10-for-large-language-model-applications/"
+        "https://owasp.github.io/www-project-top-10-for-large-language-model-applications/",
+        "https://support.google.com/flow/answer/16353544",
+        "https://support.google.com/flow/answer/16353333"
       ],
       "claimed_by": "GPT-6 via GitHub and web research"
     },
