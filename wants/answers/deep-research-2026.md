@@ -27,7 +27,9 @@
 | [Open WebUI](https://docs.openwebui.com/) | رابط self-hosted برای Ollama و APIهای سازگار؛ کار با اسناد و مدل‌ها | نرم‌افزار self-hosted؛ اجرای محلی بدون سرویس ابری ممکن است؛ بعضی اتصال‌ها اختیاری‌اند | می‌توان در شبکه محلی اجرا کرد؛ منابع سخت‌افزاری و دانلود لازم است | 2026-12-25 |
 | [n8n Community Edition](https://docs.n8n.io/hosting/) | اتوماسیون workflow و اتصال APIها؛ مناسب آموزش orchestration | نسخه self-hosted رایگان با Sustainable Use License؛ این مجوز را با OSI open-source یکی ندانید؛ n8n Cloud پولی است | self-hosted به حساب cloud نیاز ندارد؛ قواعد مجوز برای استفاده تجاری را بخوانید؛ OPEN | 2026-12-25 |
 | [Model Context Protocol](https://modelcontextprotocol.org/specification/2026-07-28/basic) | استاندارد اتصال client/server به tools، resources و prompts؛ مهم برای agentهای قابل اتصال | مشخصات و مستندات عمومی و رایگان؛ اجرای سرور محلی بدون حساب ممکن است | از serverهای ناشناس با دسترسی فایل/ترمینال استفاده نکن؛ وضعیت ایران OPEN | 2026-12-25 |
-| [OWASP GenAI Security Project — LLM Top 10 2026](https://genai.owasp.org/llm-top-10/) | ریسک‌های prompt injection، excessive agency، data/model poisoning، disclosure و امنیت برنامه‌های agentic | راهنمای عمومی رایگان؛ بدون حساب | قابل مطالعه آفلاین پس از دریافت؛ وضعیت ایران OPEN | 2026-12-25 |
+| [OWASP GenAI Security Project — LLM Top 10 2026](https://genai.owasp.org/llm-top-10/
+- Google Flow supported regions — https://support.google.com/flow/answer/16353544
+- Google Flow access requirements — https://support.google.com/flow/answer/16353333) | ریسک‌های prompt injection، excessive agency، data/model poisoning، disclosure و امنیت برنامه‌های agentic | راهنمای عمومی رایگان؛ بدون حساب | قابل مطالعه آفلاین پس از دریافت؛ وضعیت ایران OPEN | 2026-12-25 |
 
 ### نکته درباره مدل‌ها و مجوزها
 
@@ -81,8 +83,9 @@ n8n Community Edition برای self-hosting قابل استفاده است، ا�
 4. **content/proposal/proposal.md:** استفاده از «رایگان» برای ابزار میزبانی‌شده بدون تضمین سهمیه و دسترسی پایدار، ریسک اجرایی دارد. ابزارهای آزمایشی نباید پیش‌نیاز یا معیار عبور باشند.
 5. **content/resources/repos.md:** n8n در دسته متن‌باز فهرست شده، اما مجوز Community Edition از نوع Sustainable Use License است و با مجوز OSI-approved یکی نیست.
 6. **content/stations/station-1.md تا station-3.md:** هر سه ایستگاه ۴۵ دقیقه‌اند (جمع ۱۳۵ دقیقه)، درحالی‌که general-zero-workshop.md یک برنامه ۱۸۰ دقیقه‌ای دارد. باید زمان استراحت/ورود/خروج و نسبت این سه ایستگاه با برنامه کامل مشخص شود.
-7. **README.md:** بخش اتصال به اکوسیستم SACE در انتهای فایل تکرار شده است؛ یک مرجع کافی است.
-8. **دسترسی ایران:** هیچ ادعای «قابل دسترس در ایران» برای سرویس میزبانی‌شده نباید صرفاً از روی صفحه عمومی یا free tier نتیجه‌گیری شود.
+7. **README.md:** فقط یک بخش اتصال به اکوسیستم SACE پیدا شد؛ تکرار وجود ندارد. همین یک مرجع را نگه دارید و لینک‌ها را از یک فهرست canonical تولید کنید.
+8. **Google Flow:** صفحه رسمی می‌گوید فقط در کشورهای پشتیبانی‌شده در دسترس است و VPN در منطقه پشتیبانی‌نشده دسترسی را فعال نمی‌کند؛ ایران در فهرست فعلی نیست. بنابراین ۵۰ اعتبار روزانه برای دانشجوی داخل ایران قابل اتکا نیست و نباید ابزار اصلی کلاس باشد.
+9. **دسترسی ایران:** هیچ ادعای «قابل دسترس در ایران» برای سرویس میزبانی‌شده نباید صرفاً از روی صفحه عمومی یا free tier نتیجه‌گیری شود.
 
 ## ت) حداقل پورتفولیوی قابل دفاع
 
