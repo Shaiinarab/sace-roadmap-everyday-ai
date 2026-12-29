@@ -6,9 +6,13 @@
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "vendor": "node scripts/vendor-assets.mjs",
-    "check:htmx": "npx htmx.org@4.0.0 upgrade-check -- ./web/templates"
+    "check:htmx": "npx htmx.org@4.0.2 upgrade-check -- ./web/templates",
+    "check": "npm run typecheck && npm run check:htmx && go test ./..."
   },
   "devDependencies": {
-    "typescript": "^7.0.0"
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=24.0.0"
   }
 }

@@ -3,14 +3,14 @@
 # --- stage 1: TypeScript compile (no bundler, plain ES modules) -------------
 FROM node:24-alpine AS web
 WORKDIR /app
-COPY package.json ./
-RUN npm install --no-audit --no-fund --no-progress
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund --no-progress
 COPY tsconfig.json ./
 COPY web/ts ./web/ts
 RUN npx tsc -p tsconfig.json
 
 # --- stage 2: Go build (static, CGO off) -----------------------------------
-FROM golang:1.27-alpine AS build
+FROM golang:1.27.5-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download

@@ -14,11 +14,15 @@ Any AI assistant with web/search/code connections can fill these. Students and h
 ## Items
 | id | type | priority | status | title | target |
 |---|---|---|---|---|---|
-| `deep-research-2026` | deep-research | high | open | Deep research: everyday AI in 2026 for Iranian students | `wants/answers/deep-research-2026.md` |
+| `deep-research-2026` | deep-research | high | filled | [Deep research: everyday AI in 2026](answers/deep-research-2026.md) | `wants/answers/deep-research-2026.md` |
 | `ai-learning-plan` | ai-learning | high | open | Turn AI-LEARNING.md into a 4-week AI-assisted study plan for everyday AI | `wants/answers/ai-learning-plan.md` |
 | `link-audit` | content-audit | medium | open | Link audit for everyday AI (https://shaiinarab.github.io/sace-roadmap-everyday-ai/) | `wants/answers/link-audit.md` |
 | `stage-plan-refresh` | curriculum | high | open | Refresh the stage plan for everyday AI | `wants/answers/stage-plan.md` |
 | `ask-deep-research-everyday-ai-for-iranian-users` | deep-research | high | open | Deep research: everyday AI for Iranian users | `wants/answers/ask-deep-research-everyday-ai-for-iranian-users.md` |
+
+## Completed answers
+
+- [Deep research: everyday AI in 2026](answers/deep-research-2026.md) — 10 free/low-cost learning resources, local-first tooling, 2024–2026 changes, access caveats, curriculum inconsistencies, portfolio and AI-assisted study practices. Checked 2026-12-25.
 
 ## Schema
 `wants.json` uses schema `sace-wants-v1`. Fields per item: `id`, `type`, `priority`, `status`, `title`, `question`, `target_path`, `format`, `acceptance`, `sources_required`, `filled_by`, `filled_at`, `evidence`.

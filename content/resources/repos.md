@@ -38,7 +38,7 @@
 - [stanfordnlp/dspy](https://github.com/stanfordnlp/dspy) — طراحی و بهینه‌سازی pipelineهای LLM.
 
 ## ۵. Workflow و Agent
-- [n8n-io/n8n](https://github.com/n8n-io/n8n) — اتوماسیون و اتصال سرویس‌ها.
+- [n8n-io/n8n](https://github.com/n8n-io/n8n) — اتوماسیون و اتصال سرویس‌ها؛ Community Edition با Sustainable Use License است و با مجوز OSI-approved یکی نیست؛ Cloud جداگانه پولی است.
 - [langgenius/dify](https://github.com/langgenius/dify) — ساخت برنامه‌های LLM و workflow.
 - [FlowiseAI/Flowise](https://github.com/FlowiseAI/Flowise) — طراحی بصری pipeline و agent.
 - [langflow-ai/langflow](https://github.com/langflow-ai/langflow) — طراحی بصری flow.

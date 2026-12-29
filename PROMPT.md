@@ -1,13 +1,12 @@
 # PROMPT.md — Everyday AI Preview (v3)
-# «کارگاه صفر: مسیرتو پیدا کن» — one-binary Go + htmx 4 + TypeScript 7
-Verified against the live web on 2026-11-11. Re-verify anything marked [VERIFY].
+# «کارگاه صفر: مسیرتو پیدا کن» — one-binary Go 1.27.5 + htmx 4.0.2 + TypeScript 7.1.2
+Verified against the live web on 2026-12-25. Re-verify anything marked [VERIFY].
 
 ## 0) Role & Mission
 You are a senior Go engineer + htmx craftsman + content architect. Build a
 **single-binary web app** that previews the university AI Workshops program:
 - Scope = **Workshop 00 only** (the 3-hour orientation from PROMPT-v2 §4)
-  **plus a dynamic roadmap engine** for everything that comes after (3 tracks,
-  14 sessions, personalized per quiz result, optionally AI-generated).
+  **plus a dynamic roadmap engine** for everything that comes after (19 modules across four routes: shared core 1–4, three specialist routes 5–15, and AI Product Manager 16–19 after Pilot Zero; personalized by the quiz).
 - All UI text **Persian, RTL** (`lang="fa" dir="rtl"`), tech terms in English,
   Vazirmatn font **vendored locally** (no CDN at runtime — must load in Iran
   without VPN). Filenames/code/commits in English.
@@ -15,16 +14,16 @@ You are a senior Go engineer + htmx craftsman + content architect. Build a
   stays dumb and fast. No SPA, no React, no client-side router.
 - Every demo must work with **zero live VPN dependency** and **zero paid API**.
 
-## 1) Verified facts (2026-11-11) — do not code from old memory
+## 1) Verified facts (2026-12-25) — do not code from old memory
 | Fact | Detail | Source |
 |---|---|---|
-| htmx 4.0.0 STABLE | Released 2026-08-28. npm: `htmx.org@4.0.0` — **`latest` tag is still 2.x until early 2027**, so pin the exact version. | https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released |
+| htmx 4.x stable line | htmx 4.0.0 was released 2026-08-28; this project pins patch 4.0.2. the npm `latest` tag may lag the 4.x release line; pin exact `htmx.org@4.0.2`. | https://four.htmx.org/announcements/2026-08-28-htmx-4.0.0-is-released |
 | htmx 4 breaking | (a) inheritance is opt-in via `:inherited` suffix (`hx-target:inherited`); (b) ALL responses swap incl. 4xx/5xx (except 204/304) — use `hx-status:422` for form errors; (c) events renamed `htmx:phase:action` (`htmx:after:swap`, `htmx:config:request`); errors → `htmx:error` / `htmx:response:error`; (d) no localStorage history cache; (e) `hx-disable`→`hx-ignore`, old `hx-disabled-elt`→`hx-disable`; (f) `hx-vars`/`hx-prompt`/`hx-ext` removed; extensions are plain `<script>` includes; (g) fetch() internals, 60s default timeout, queueing only via `hx-sync`. | https://four.htmx.org/docs/whats-new-in-htmx-4 |
 | htmx 4 new toys | `innerMorph`/`outerMorph` swaps (idiomorph built-in); `<hx-partial>` multi-target responses; `hx-action`+`hx-method` (progressive enhancement w/ native form fallback); `hx-live` (DOM-reactive micro-scripting, replaces Alpine for our scale); rewritten `hx-sse` / `hx-ws` + new `hx-multipart` streaming; `hx-preload` (hover); `hx-download`; `htmax.js` bundle. | https://four.htmx.org/docs |
-| htmx ships LLM skills | Official skill files: `htmx-guidance`, `htmx-debugging`, `htmx-extension-authoring`, `htmx-upgrade-from-htmx2`. **Fetch and read them before coding.** Upgrade checker: `npx htmx.org@4.0.0 upgrade-check -- ./web/templates` | same announcement |
-| TypeScript 7 STABLE | GA 2026-07-08 as `typescript@7` with normal `tsc` (Go-native port, ~10× faster, shared-memory parallel). 7.1 Beta 2026-10-20 restores compiler API (we don't need it — compiler-only use). `tsgo` name lives on only in `@typescript/native-preview` nightlies. | https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/ |
+| htmx ships LLM skills | Official skill files: `htmx-guidance`, `htmx-debugging`, `htmx-extension-authoring`, `htmx-upgrade-from-htmx2`. **Fetch and read them before coding.** Upgrade checker: `npx htmx.org@4.0.2 upgrade-check -- ./web/templates` | same announcement |
+| TypeScript 7.1.2 STABLE | TypeScript 7 GA 2026-07-08; 7.1.2 is the current stable release published 2026-12-17. 7.2 development builds are prerelease only. The repository pins exact `typescript@7.1.2`; `tsgo` is not a separate compiler package in this setup. | https://github.com/microsoft/TypeScript/releases/tag/v7.1.2 |
 | TS7 defaults | `strict:true`, `module:esnext`, `rootDir:./` (set `rootDir:"src"`), `types:[]` (list explicitly), es5/node10 resolution removed, `--checkers`/`--builders`/`--singleThreaded` flags. No bundler needed: emit plain ES modules. | https://devblogs.microsoft.com/typescript/announcing-typescript-7-0-beta/ |
-| Go 1.27 | Released Aug 2026: generic methods, `encoding/json/v2`, stdlib `uuid`, faster allocation. Use stdlib `net/http` ServeMux patterns (`mux.Handle("POST /quiz/{id}/answer", …)`), `embed.FS`, `html/template`, `http.ResponseController` for SSE flushing. **No web framework.** | https://go.dev/doc/go1.27 |
+| Go 1.27.5 (language level 1.27.0) | Go 1.27 released Aug 2026; build toolchain pinned to patch 1.27.5: generic methods, `encoding/json/v2`, stdlib `uuid`, faster allocation. Use stdlib `net/http` ServeMux patterns (`mux.Handle("POST /quiz/{id}/answer", …)`), `embed.FS`, `html/template`, `http.ResponseController` for SSE flushing. **No web framework.** | https://go.dev/doc/go1.27 |
 | Cloudflare Quick Tunnel | `cloudflared tunnel --url http://localhost:8080` → public `*.trycloudflare.com` URL. **Free, no account, no domain.** Ephemeral — perfect for class demos. | https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/ |
 | Render free tier | **No credit card.** 750 instance-hours/month, spins down after 15 min idle (cold start ~1 min — keep binary tiny). Native Go or Docker, auto-deploy from GitHub. | https://render.com/docs/free |
 | Hosting traps 2026 | Koyeb free now **requires a payment card**; HF Spaces Docker/Gradio **paid since July 2026**; Fly ≈ $2/mo. Do NOT use them. GitHub Pages is free and Iran-accessible (GitHub OFAC license since 2021). | https://www.srvrlss.io/provider/koyeb/ , https://snapdeploy.dev/blog/free-cloud-deployment-platforms-2026-comparison |
@@ -37,15 +36,15 @@ You are a senior Go engineer + htmx craftsman + content architect. Build a
    confirm from docs, not from htmx 2 memory.]
 2. Read the TS 7.0 announcement + your project's `tsconfig` against §1 defaults.
 3. Read `https://go.dev/doc/go1.27` (json/v2, generic methods) — use them.
-4. Vendor assets at build time (never at runtime): `htmx.org@4.0.0` dist
+4. Vendor assets at build time (never at runtime): `htmx.org@4.0.2` dist
    (`htmx.min.js`, `ext/sse.js`, `ext/live.js`, `ext/preload.js`), Vazirmatn woff2.
-5. Run `npx htmx.org@4.0.0 upgrade-check` on all templates before Done.
+5. Run `npx htmx.org@4.0.2 upgrade-check` on all templates before Done.
 
 ## 3) Repo layout
 ```
 sace-roadmap-everyday-ai/
 ├── PROMPT.md  README.md (fa)  LICENSE (MIT)
-├── go.mod                     # go 1.27; deps: stdlib + github.com/skip2/go-qrcode only
+├── go.mod                     # go 1.27.0; toolchain go1.27.5; deps: stdlib + github.com/skip2/go-qrcode only
 ├── cmd/server/main.go         # flags: -addr, -data, freeze subcommand
 ├── internal/
 │   ├── web/                   # handlers, SSE hub, fragment rendering
@@ -66,14 +65,14 @@ sace-roadmap-everyday-ai/
 the binary. `CGO_ENABLED=0`. Persistence = JSONL file + memory (free-tier
 ephemeral disk is fine; export button for facilitator). SSE hub with
 `http.ResponseController{}.Flush()`, heartbeats every 25s, auto-reconnect.
-**htmx 4:** self-hosted pinned 4.0.0. Use `:inherited` explicitly; new event
+**htmx 4:** self-hosted pinned 4.0.2. Use `:inherited` explicitly; new event
 names only; `hx-status:422` to swap validation errors into the form;
 `<hx-partial>` when one response updates ≥2 targets; `innerMorph` for bars/
 counters; `hx-preload` on hover for session cards; `hx-action`+`hx-method` on
 every form so **the quiz works with JavaScript disabled** (native POST fallback).
 `hx-live` for micro-interactions (keyboard 1/2/3 answer keys, theme toggle,
 confetti on result) — no Alpine, no hyperscript.
-**TypeScript 7:** `typescript@^7.0.0` (option: `typescript@rc` = 7.1 RC if you
+**TypeScript 7:** `typescript@7.1.2` (option: `typescript@rc` = 7.1 RC if you
 want the newest — compiler-only use is safe). `tsc` emits ES modules directly to
 `web/static/js/`; no bundler, no framework. Exactly three modules:
 `quiz-keys.ts`, `theme.ts`, `quiz-static.ts` (client-side scoring used ONLY in
@@ -81,7 +80,7 @@ the frozen Pages build). `strict`, `rootDir:"web/ts"`, `types:[]`.
 
 ## 5) Product spec (be creative, ship these)
 - `/` — Hero «از مصرف‌کننده تا سازنده», dark gradient `#0B1020`, track colors
-  `#7C3AED/#06B6D4/#F59E0B`, bento of 3 tracks, 180-minute agenda timeline,
+  `#7C3AED/#06B6D4/#F59E0B`, bento of 4 routes, 180-minute agenda timeline,
   live counter «N نفر مسیرشان را پیدا کرده‌اند» (SSE + innerMorph), CTA to quiz.
 - `/quiz` — 10 Persian questions **verbatim from PROMPT-v2 §4.4**, one fragment
   per question: `POST /quiz/{id}/answer` returns next question + `<hx-partial>`
@@ -120,7 +119,7 @@ B. **Instant public preview (30 seconds, no account):**
    with the class. Ideal for the lab PC / your own machine.
 C. **Free cloud (no card):** push to GitHub → Render free web service via
    `render.yaml` (Docker). Multi-stage Dockerfile:
-   node:24-alpine (npm ci → tsc → vendor htmx/fonts) → golang:1.27-alpine
+   node:24-alpine (npm ci → tsc → vendor htmx/fonts) → golang:1.27.5-alpine
    (CGO_ENABLED=0 go build) → scratch. Target image < 25 MB. Note the 15-min
    sleep: add a «بیدارباش» warm-up ping note in README for demo days.
 D. **Permanent Iran-friendly mirror:** `go run ./cmd/server freeze` exports a
