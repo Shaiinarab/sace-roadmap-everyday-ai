@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" role="img" aria-label="EVERYDAY AI">
+<defs>
+<linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7de0c3"/><stop offset="1" stop-color="#f4a261"/></linearGradient>
+<linearGradient id="gb" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4a261"/><stop offset="1" stop-color="#7de0c3"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#7de0c3" stop-opacity=".32"/><stop offset="1" stop-color="#7de0c3" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#fff" stroke-opacity=".055"/></pattern>
+</defs>
+<rect x="14" y="14" width="532" height="392" rx="22" fill="#071216" fill-opacity=".28" stroke="#fff" stroke-opacity=".14"/>
+<rect x="14" y="14" width="532" height="392" rx="22" fill="url(#grid)"/>
+<circle cx="280" cy="210" r="170" fill="url(#glow)"/>
+<path d="M42 62h20M42 62v-18M518 62h-20M518 62v-18M42 358h20M42 358v18M518 358h-20M518 358v18" fill="none" stroke="#7de0c3" stroke-opacity=".5" stroke-width="2"/>
+<text x="44" y="50" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12" letter-spacing="2" fill="#7de0c3" fill-opacity=".85">EVERYDAY AI</text>
+<rect x="468" y="30" width="50" height="26" rx="6" fill="#fff" fill-opacity=".06" stroke="#f4a261" stroke-opacity=".55"/>
+<text x="493" y="47" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-weight="700" font-size="12" fill="#f4a261">EA</text>
+<g fill="none" stroke="url(#ga)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><rect x="170" y="126" width="120" height="84" rx="18" fill="#7de0c3" fill-opacity=".09"/><path d="M198 126l-8-18h40l8 18"/><circle cx="198" cy="166" r="5" fill="#f4a261"/><circle cx="236" cy="166" r="5" fill="#f4a261"/><circle cx="274" cy="166" r="5" fill="#f4a261"/></g>
+<rect x="322" y="150" width="104" height="118" rx="16" stroke="url(#gb)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" fill="#f4a261" fill-opacity=".08"/>
+<g fill="none" stroke="url(#gb)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M344 184l24 18-24 18M384 228h24"/></g>
+<circle cx="388" cy="112" r="26" fill="none" stroke="url(#ga)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><path d="M388 98v28M374 112h28" fill="none" stroke="url(#ga)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+<path d="M150 268h92M150 292h58" fill="none" stroke="url(#gb)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-opacity=".55"/>
+<g fill="#f4a261"><circle cx="138" cy="268" r="4"/><circle cx="138" cy="292" r="4"/></g>
+<text x="280" y="382" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.6" fill="#fff" fill-opacity=".55">UNDERSTAND → USE → MAKE</text>
+</svg>
